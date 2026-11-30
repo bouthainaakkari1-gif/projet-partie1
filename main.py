@@ -7,6 +7,8 @@ while True:
     print("2. Afficher les tâches")
     print("3. Rechercher une tâche")
     print("4. Quitter")
+    print("5. Supprimer une tâche")
+    print("5. Modifier une tache")
     print("5. Modifier une tache.")
 
     choix = input("Votre choix : ")
@@ -26,6 +28,9 @@ while True:
                 print(i, "-", tache)
 
     elif choix == "3":
+        recherche = input("Nom de la tâche à rechercher : ")
+        trouvee = False
+        nombre = 0
             recherche = input("Nom de la tâche à rechercher : ")
             trouvee = False
             nombre = 0
@@ -70,5 +75,26 @@ while True:
         print("Au revoir !")
         break
 
+    elif choix == "5":
+        print("\nListe des tâches :")
+
+        if len(taches) == 0:
+            print("Aucune tâche disponible.")
+        else:
+            for i, tache in enumerate(taches, start=1):
+                print(i, "-", tache)
+
+            numero = int(input("Numéro de la tâche à supprimer : "))
+
+            if 1 <= numero <= len(taches):
+                taches.pop(numero - 1)
+                print("Tâche supprimée avec succès !")
+            else:
+                print("Numéro invalide.")
+
     else:
         print("Choix invalide. Réessayez.")
+
+      
+
+
