@@ -8,6 +8,7 @@ while True:
     print("3. Rechercher une tâche")
     print("4. Quitter")
     print("5. Supprimer une tâche")
+    print("5. Modifier une tache")
 
     choix = input("Votre choix : ")
 
@@ -29,6 +30,34 @@ while True:
         recherche = input("Nom de la tâche à rechercher : ")
         trouvee = False
         nombre = 0
+            recherche = input("Nom de la tâche à rechercher : ")
+            trouvee = False
+            nombre = 0
+
+        elif choix == "4":
+            print("\nModifier une tâche :")
+
+            if len(taches) == 0:
+              print("Aucune tâche à modifier.")
+            else:
+              for i, tache in enumerate(taches, start=1):
+                   print(i, "-", tache)
+
+              numero = input("Numéro de la tâche à modifier : ")
+
+            if not numero.isdigit():
+                print("Erreur : veuillez saisir un numéro valide.")
+            elif int(numero) < 1 or int(numero) > len(taches):
+                print("Erreur : la tâche numéro", numero, "n'existe pas.")
+            else:
+                nouveau_titre = input("Nouveau titre : ")
+                if nouveau_titre.strip() == "":
+                    print("Erreur : le titre ne peut pas être vide.")
+                else:
+                    taches[int(numero) - 1] = nouveau_titre
+                    print("Tâche modifiée avec succès !")
+
+
 
         for tache in taches:
             if recherche.lower() in tache.lower():
