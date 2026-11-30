@@ -7,7 +7,7 @@ while True:
     print("2. Afficher les tâches")
     print("3. Rechercher une tâche")
     print("4. Quitter")
-    print("5. Modifier une tache")
+    print("5. Modifier une tache.")
 
     choix = input("Votre choix : ")
 
