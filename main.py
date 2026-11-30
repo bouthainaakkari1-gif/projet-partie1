@@ -9,6 +9,7 @@ while True:
     print("4. Quitter")
     print("5. Supprimer une tâche")
     print("5. Modifier une tache")
+    print("5. Modifier une tache.")
 
     choix = input("Votre choix : ")
 
